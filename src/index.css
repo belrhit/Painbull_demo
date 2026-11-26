@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette officielle Design System LE PAIN BUL */
+  --color-ivory: #FAF9F6;
+  --color-white: #FFFFFF;
+  --color-sand: #F4F1EA;
+  --color-ink: #24211E;
+  --color-muted: #625A52;
+  --color-gold-deco: #B89D69;
+  --color-gold-text: #7C6035;
+  --color-border-subtle: #D8D0C5;
+  --color-border-control: #746A60;
+  --color-focus: #234F77;
+
+  /* Typographie éditoriale & commerciale */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  --lpb-ivory: #FAF9F6;
+  --lpb-white: #FFFFFF;
+  --lpb-sand: #F4F1EA;
+  --lpb-ink: #24211E;
+  --lpb-muted: #625A52;
+  --lpb-gold-deco: #B89D69;
+  --lpb-gold-text: #7C6035;
+  --lpb-border: #D8D0C5;
+  --lpb-control-border: #746A60;
+  --lpb-focus: #234F77;
+}
+
+@layer base {
+  html {
+    background-color: var(--lpb-ivory);
+    color: var(--lpb-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--lpb-ivory);
+    color: var(--lpb-ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--lpb-focus);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+.tabular-price {
+  font-variant-numeric: tabular-nums;
+}
+
+.lpb-logo-blend {
+  mix-blend-mode: multiply;
+}
+
+/* Micro-interactions éditoriales LE PAIN BUL */
+.lpb-link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.lpb-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: var(--lpb-gold-deco);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lpb-link-underline:hover::after,
+.lpb-link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.lpb-icon-nudge {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .lpb-icon-nudge,
+button:hover .lpb-icon-nudge,
+a:hover .lpb-icon-nudge {
+  transform: translateX(3px);
+}
+
+@keyframes lpbShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.lpb-shimmer {
+  background: linear-gradient(
+    90deg,
+    #F4F1EA 25%,
+    #FAF9F6 50%,
+    #F4F1EA 75%
+  );
+  background-size: 200% 100%;
+  animation: lpbShimmer 1.8s ease-in-out infinite;
+}
+
+@keyframes lpbScrollLine {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.lpb-scroll-line {
+  animation: lpbScrollLine 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .lpb-shimmer,
+  .lpb-scroll-line {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

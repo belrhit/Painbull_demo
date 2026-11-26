@@ -1,0 +1,6 @@
+{
+  "name": "LE PAIN BUL — Pâtisserie Artisanale à Rabat depuis 1928",
+  "description": "Maison de pâtisserie et viennoiserie établie à Rabat depuis 1928. Entremets signatures, tartes de saison, viennoiseries feuilletées et créations sur mesure.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
